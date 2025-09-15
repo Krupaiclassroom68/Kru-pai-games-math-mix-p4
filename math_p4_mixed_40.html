@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คณิตศาสตร์ ป.4 — โจทย์ระคน (40 ข้อ) | Kru Pai Classroom</title>
+<style>
+  :root{
+    --primary:#ef4444; /* red */
+    --ink:#111827;
+    --muted:#6b7280;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --border:#e5e7eb;
+    --accent:#f59e0b;
+    --success:#16a34a;
+    --danger:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;background:#fff;border-bottom:3px solid var(--primary);padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:10}
+  header .badge{background:var(--primary);color:white;padding:6px 12px;border-radius:999px;font-weight:800}
+  header h1{font-size:16px;margin:0;line-height:1.2}
+  main{max-width:980px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+  .cover{padding:28px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center}
+  .cover h2{font-size:28px;margin:0}
+  .cover p{color:var(--muted);margin:0}
+  .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  input[type=text], input[type=number]{font-size:18px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);min-width:240px}
+  input[type=text]:focus, input[type=number]:focus{outline:none;border-color:var(--primary)}
+  button{font-size:18px;padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:800}
+  .btn{background:var(--primary);color:white}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-outline{background:white;border:2px solid var(--primary);color:var(--primary)}
+  .quiz{padding:18px}
+  .sectionHead{margin:16px 0 8px 0;padding:12px 14px;border-left:8px solid var(--primary);background:#fff1f2;border-radius:10px;font-weight:900}
+  .q{border:1px solid var(--border);border-radius:16px;padding:14px;margin:10px 0}
+  .q h3{margin:0 0 10px 0;font-size:18px}
+  .choices{display:grid;gap:10px}
+  .choice{border:2px solid var(--border);border-radius:12px;padding:10px 14px;font-size:18px;text-align:left;cursor:pointer;background:#fff}
+  .choice:hover{border-color:var(--primary)}
+  .choice.selected{border-color:var(--accent);background:#fffbeb}
+  .footer{display:flex;justify-content:space-between;align-items:center;padding:12px}
+  .pill{padding:6px 10px;border-radius:999px;background:#fee2e2;color:#991b1b;font-weight:700}
+  .result{padding:28px;text-align:center}
+  .big{font-size:46px;font-weight:900;margin:0}
+  .pass{color:var(--success)}
+  .fail{color:var(--danger)}
+  .explain{margin-top:8px;color:#374151;font-size:14px}
+  .ansInput{display:flex;align-items:center;gap:8px}
+  .ansInput input{max-width:180px}
+  .tag{display:inline-block;background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-size:12px;margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Kru Pai Classroom</span>
+  <h1>คณิตศาสตร์ ป.4 — โจทย์ระคน (แดง–ขาว) • 40 ข้อ</h1>
+</header>
+
+<main>
+  <section id="welcome" class="card cover">
+    <h2>แบบฝึกหัดรวม 3 ตอน (ยาวทั้งหน้า)</h2>
+    <p>กรอกชื่อก่อนเริ่ม • ผ่านเกณฑ์ <b>80%</b> • กลับไปแก้คำตอบได้ก่อนกดตรวจ</p>
+    <div class="row">
+      <input id="playerName" type="text" placeholder="พิมพ์ชื่อของหนูที่นี่">
+      <button class="btn" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
+    </div>
+    <p style="color:#991b1b;font-weight:800">ธีม: แดง–ขาว</p>
+  </section>
+
+  <section id="quizBox" class="card quiz" style="display:none"></section>
+  <section id="resultBox" class="card result" style="display:none"></section>
+</main>
+
+<script>
+// ---------- DATA (40 ข้อ) ----------
+
+// ตอนที่ 1 เติมคำตอบ 10 ข้อ (ตัวเลข 3–4 หลัก)
+const FILL = [
+  {t:"1) 324 + 587 = ?", a: 324+587, e:"324 + 587 = 911"},
+  {t:"2) 1,248 − 739 = ?", a: 1248-739, e:"1,248 − 739 = 509"},
+  {t:"3) 456 ÷ 12 = ?", a: 456/12, e:"456 ÷ 12 = 38"},
+  {t:"4) 75 × 48 = ?", a: 75*48, e:"75 × 48 = 3,600"},
+  {t:"5) (630 − 245) + 389 = ?", a: (630-245)+389, e:"(630 − 245) + 389 = 774"},
+  {t:"6) 902 − (468 + 127) = ?", a: 902-(468+127), e:"902 − (468 + 127) = 307"},
+  {t:"7) 1,104 ÷ 16 = ?", a: 1104/16, e:"1,104 ÷ 16 = 69"},
+  {t:"8) 39 × 27 = ?", a: 39*27, e:"39 × 27 = 1,053"},
+  {t:"9) 2,035 − 986 = ?", a: 2035-986, e:"2,035 − 986 = 1,049"},
+  {t:"10) 125 × 24 = ?", a: 125*24, e:"125 × 24 = 3,000"}
+];
+
+// ตอนที่ 2 ตัวเลือก 10 ข้อ (คละสมการ/สัญลักษณ์)
+const MCQ = [
+  {t:"11) 236 + 489 = ?", c:["715","725","735","745"], a:1, e:"236 + 489 = 725"},
+  {t:"12) (1,200 ÷ 6) + 125 = ?", c:["300","325","345","375"], a:1, e:"1,200 ÷ 6 = 200; 200 + 125 = 325"},
+  {t:"13) 84 × 9 = ?", c:["636","726","756","806"], a:2, e:"84 × 9 = (80×9)+(4×9)=720+36=756"},
+  {t:"14) 2,400 − 1,375 = ?", c:["975","1,015","1,025","1,035"], a:2, e:"2,400 − 1,375 = 1,025"},
+  {t:"15) 48 ÷ 6 + 7 = ?", c:["13","14","15","16"], a:2, e:"48 ÷ 6 = 8; 8 + 7 = 15"},
+  {t:"16) ค่าของ (450 − 126) ÷ 9 คือ", c:["32","34","36","38"], a:2, e:"450 − 126 = 324; 324 ÷ 9 = 36"},
+  {t:"17) 3,600 ÷ 45 = ?", c:["60","70","75","80"], a:3, e:"45 × 80 = 3,600 ⇒ 80"},
+  {t:"18) ข้อใดมีค่ามากที่สุด", c:["27 × 11","33 × 9","21 × 16","18 × 19"], a:3, e:"27×11=297, 33×9=297, 21×16=336, 18×19=342 ⇒ มากสุด 342"},
+  {t:"19) 1,008 ÷ 12 = ?", c:["72","78","84","88"], a:2, e:"12 × 84 = 1,008"},
+  {t:"20) (95 × 12) − 480 = ?", c:["540","600","660","720"], a:2, e:"95×12=1,140; 1,140 − 480 = 660"}
+];
+
+// ตอนที่ 3 โจทย์ปัญหาระคน 20 ข้อ (มีตัวเลือก)
+const WORD = [
+  {t:"21) ร้านหนึ่งขายดินสอได้ 328 แท่งในวันจันทร์ และ 467 แท่งในวันอังคาร วันพุธขายเพิ่มอีก 256 แท่ง รวม 3 วันขายได้กี่แท่ง?", c:["951","1,031","1,051","1,071"], a:2, e:"328+467=795; 795+256=1,051"},
+  {t:"22) โรงเรียนมีนักเรียนทั้งหมด 1,248 คน ถ้าให้นั่งรถบัสคันละ 48 คน ต้องใช้รถบัสกี่คัน (นั่งเต็มทุกคัน)?", c:["24","25","26","27"], a:2, e:"1,248 ÷ 48 = 26 พอดี"},
+  {t:"23) ร้านขนมอบคุกกี้ได้ 3,672 ชิ้น แบ่งใส่ถุง ถุงละ 24 ชิ้น จะได้กี่ถุง และเหลือเศษกี่ชิ้น?", c:["152 ถุง เหลือ 0","153 ถุง เหลือ 0","153 ถุง เหลือ 12","154 ถุง เหลือ 0"], a:1, e:"3,672 ÷ 24 = 153 ถุง พอดี ไม่เหลือ"},
+  {t:"24) ห้องสมุดมีหนังสือใหม่ 987 เล่ม รับบริจาคเพิ่ม 365 เล่ม แล้วชำรุดต้องทิ้ง 128 เล่ม ตอนนี้เหลือกี่เล่ม?", c:["1,124","1,224","1,324","1,344"], a:1, e:"987+365=1,352; 1,352−128=1,224"},
+  {t:"25) กล่องหนึ่งใส่สติ๊กเกอร์ได้ 36 แผ่น ถ้ามี 1,250 แผ่น จะใส่ได้กี่กล่อง และเหลือกี่แผ่น?", c:["34 กล่อง เหลือ 26","34 กล่อง เหลือ 32","35 กล่อง เหลือ 10","36 กล่อง เหลือ  ..."], a:0, e:"36×34=1,224; เหลือ 1,250−1,224=26"},
+  {t:"26) ครูซื้อยางลบ 48 ชิ้น แบ่งให้นักเรียนห้องละ 12 ชิ้น ได้กี่ห้อง?", c:["2","3","4","5"], a:2, e:"48 ÷ 12 = 4 ห้อง"},
+  {t:"27) โรงงานทำขนม 2,850 ชิ้นในตอนเช้า และ 1,975 ชิ้นในตอนบ่าย วันนั้นทำทั้งหมดกี่ชิ้น?", c:["4,725","4,805","4,825","4,835"], a:2, e:"2,850+1,975=4,825"},
+  {t:"28) หนังสือเล่มหนึ่งมี 268 หน้า นนท์อ่านวันแรก 95 หน้า วันต่อมาอ่านอีก 127 หน้า เหลืออีกกี่หน้า?", c:["36","44","46","48"], a:2, e:"268−(95+127)=268−222=46"},
+  {t:"29) ซื้อดินสอ 15 แท่ง ๆ ละ 12 บาท และยางลบ 8 ก้อน ๆ ละ 9 บาท จ่ายเงินทั้งหมดกี่บาท?", c:["252","261","264","270"], a:0, e:"15×12=180; 8×9=72; รวม 252 บาท"},
+  {t:"30) นักเรียน 864 คน แบ่งเข้าค่ายกลุ่มละ 24 คน ได้กี่กลุ่ม?", c:["34","35","36","38"], a:2, e:"864 ÷ 24 = 36 กลุ่ม"},
+  {t:"31) ขนมเค้ก 1 ก้อน ตัดได้ 12 ชิ้น ถ้าทำ 27 ก้อน จะได้ทั้งหมดกี่ชิ้น?", c:["304","314","324","334"], a:2, e:"27×12=324"},
+  {t:"32) มีเงิน 1,500 บาท ซื้อสมุดเล่มละ 27 บาท ได้กี่เล่ม และเหลือเงินเท่าไร?", c:["55 เล่ม เหลือ 15 บาท","56 เล่ม เหลือ 12 บาท","57 เล่ม เหลือ 21 บาท","54 เล่ม เหลือ  ..."], a:0, e:"27×55=1,485; เหลือ 15 บาท"},
+  {t:"33) สวนผลไม้เก็บส้มได้ 3,250 ผล ใส่ลังละ 50 ผล จะได้กี่ลัง?", c:["62","64","65","66"], a:2, e:"3,250 ÷ 50 = 65 ลัง"},
+  {t:"34) รถบัสมีผู้โดยสาร 36 คน แวะรับเพิ่ม 28 คน แล้วมีคนลง 15 คน ตอนนี้เหลือกี่คน?", c:["45","47","49","51"], a:2, e:"36+28=64; 64−15=49"},
+  {t:"35) ซื้อปากกา 48 แท่ง แพ็กละ 6 แท่ง จะได้กี่แพ็ก?", c:["6","7","8","9"], a:2, e:"48 ÷ 6 = 8 แพ็ก"},
+  {t:"36) โรงเรียนปลูกต้นไม้ 1,125 ต้นในวันแรก และเพิ่มอีก 987 ต้นในวันที่สอง ถ้าต้องการให้ครบ 3,000 ต้น ต้องปลูกเพิ่มอีกกี่ต้น?", c:["788","888","898","1,012"], a:1, e:"1,125+987=2,112; ต้องเพิ่ม 888 ต้น"},
+  {t:"37) กล่องของขวัญ 420 กล่อง ใส่ถุงได้ถุงละ 12 กล่อง จะได้กี่ถุง และเหลือกี่กล่อง?", c:["35 ถุง เหลือ 0","34 ถุง เหลือ 12","36 ถุง เหลือ  0","35 ถุง เหลือ 10"], a:0, e:"420 ÷ 12 = 35 ถุง พอดี"},
+  {t:"38) สะสมสติ๊กเกอร์: จันทร์ 128 ดวง อังคาร 249 ดวง พุธ 175 ดวง รวม 3 วันได้กี่ดวง?", c:["532","542","552","562"], a:2, e:"128+249+175=552"},
+  {t:"39) ทีมฟุตบอลมีนักกีฬา 18 คน จัดทีมลงสนามชุดละ 11 คน ได้กี่ชุดเต็ม ๆ และเหลือกี่คน?", c:["1 ชุด เหลือ 7 คน","2 ชุด เหลือ  ...","1 ชุด เหลือ 5 คน","น้อยกว่า 1 ชุด"], a:0, e:"18 ÷ 11 = 1 ชุด เหลือ 7 คน"},
+  {t:"40) แม่ทำขนมปัง 1,368 ชิ้น แพ็กละ 24 ชิ้น จะได้กี่แพ็ก และเหลือกี่ชิ้น?", c:["57 แพ็ก เหลือ 0","56 แพ็ก เหลือ  ...","58 แพ็ก เหลือ  ...","60 แพ็ก เหลือ  ..."], a:0, e:"1,368 ÷ 24 = 57 แพ็ก พอดี"}
+];
+
+function normalizeNumber(s){
+  if(s==null) return null;
+  return s.toString().replace(/[, ]/g,'').trim();
+}
+
+let player={name:"นักเรียน"};
+
+function startQuiz(){
+  const name=document.getElementById('playerName').value.trim();
+  player.name=name||"นักเรียน";
+  document.getElementById('welcome').style.display='none';
+  buildQuiz();
+}
+
+function buildQuiz(){
+  const box=document.getElementById('quizBox');
+  box.style.display='block';
+  box.innerHTML='';
+
+  const head=document.createElement('div'); head.className='footer';
+  head.innerHTML=`<span class="pill">ผู้ทำ: ${player.name}</span><span class="pill">รวมข้อ: 40 ข้อ</span>`;
+  box.appendChild(head);
+
+  // Section 1
+  const h1=document.createElement('h2'); h1.className='sectionHead'; h1.textContent="ส่วนที่ 1: เติมตัวเลขลงในช่อง (10 ข้อ)"; box.appendChild(h1);
+  FILL.forEach((q,i)=>{
+    const wrap=document.createElement('div'); wrap.className='q'; wrap.dataset.section='fill'; wrap.dataset.index=i;
+    wrap.innerHTML=`<h3>${q.t}</h3>`;
+    const ans=document.createElement('div'); ans.className='ansInput';
+    ans.innerHTML=`<input type="text" placeholder="พิมพ์คำตอบเป็นตัวเลข"> <span class="tag">เลข 3–4 หลัก</span>`;
+    wrap.appendChild(ans);
+    box.appendChild(wrap);
+  });
+
+  // Section 2
+  const h2=document.createElement('h2'); h2.className='sectionHead'; h2.textContent="ส่วนที่ 2: ตัวเลือก 4 ตัวเลือก (10 ข้อ)"; box.appendChild(h2);
+  MCQ.forEach((q,i)=>{
+    const wrap=document.createElement('div'); wrap.className='q'; wrap.dataset.section='mcq'; wrap.dataset.index=i;
+    wrap.innerHTML=`<h3>${q.t}</h3>`;
+    const choices=document.createElement('div'); choices.className='choices';
+    q.c.forEach((text,ci)=>{
+      const btn=document.createElement('button'); btn.type='button'; btn.className='choice'; btn.textContent=`${String.fromCharCode(65+ci)}. ${text}`;
+      btn.addEventListener('click',()=>{[...choices.children].forEach(c=>c.classList.remove('selected')); btn.classList.add('selected'); wrap.dataset.selected=ci;});
+      choices.appendChild(btn);
+    });
+    wrap.appendChild(choices); box.appendChild(wrap);
+  });
+
+  // Section 3
+  const h3=document.createElement('h2'); h3.className='sectionHead'; h3.textContent="ส่วนที่ 3: โจทย์ปัญหาระคน (20 ข้อ)"; box.appendChild(h3);
+  WORD.forEach((q,i)=>{
+    const wrap=document.createElement('div'); wrap.className='q'; wrap.dataset.section='word'; wrap.dataset.index=i;
+    wrap.innerHTML=`<h3>${q.t}</h3>`;
+    const choices=document.createElement('div'); choices.className='choices';
+    q.c.forEach((text,ci)=>{
+      const btn=document.createElement('button'); btn.type='button'; btn.className='choice'; btn.textContent=`${String.fromCharCode(65+ci)}. ${text}`;
+      btn.addEventListener('click',()=>{[...choices.children].forEach(c=>c.classList.remove('selected')); btn.classList.add('selected'); wrap.dataset.selected=ci;});
+      choices.appendChild(btn);
+    });
+    wrap.appendChild(choices); box.appendChild(wrap);
+  });
+
+  const foot=document.createElement('div'); foot.className='footer';
+  const back=document.createElement('button'); back.className='btn-outline'; back.textContent='กลับหน้าแรก'; back.onclick=()=>{document.getElementById('quizBox').style.display='none';document.getElementById('welcome').style.display='flex'; window.scrollTo({top:0,behavior:'smooth'})}
+  const submit=document.createElement('button'); submit.className='btn'; submit.textContent='ตรวจคำตอบ & สรุปคะแนน'; submit.onclick=gradeQuiz;
+  foot.append(back,submit); box.appendChild(foot);
+}
+
+function gradeQuiz(){
+  let correct=0, total=0;
+  document.querySelectorAll('.q').forEach((wrap)=>{
+    const section=wrap.dataset.section;
+    const idx=parseInt(wrap.dataset.index);
+    const exp=document.createElement('div'); exp.className='explain';
+
+    if(section==='fill'){
+      total++;
+      const inp=wrap.querySelector('input'); const val=normalizeNumber(inp.value);
+      const ans=FILL[idx].a.toString();
+      if(!val){ exp.innerHTML='ยังไม่ได้กรอกคำตอบ'; wrap.appendChild(exp); return; }
+      if(val===normalizeNumber(ans)){ correct++; exp.innerHTML='✓ ถูกต้อง — '+FILL[idx].e; exp.style.color='var(--success)'; }
+      else{ exp.innerHTML='✗ ไม่ถูก — เฉลย: '+ans+'<br>'+FILL[idx].e; exp.style.color='var(--danger)'; }
+      wrap.appendChild(exp);
+    }
+    else if(section==='mcq'){
+      total++;
+      const sel=parseInt(wrap.dataset.selected);
+      const q=MCQ[idx];
+      if(!Number.isInteger(sel)){ exp.innerHTML='ยังไม่ได้เลือกคำตอบ'; wrap.appendChild(exp); return; }
+      if(sel===q.a){ correct++; exp.innerHTML='✓ ถูกต้อง — '+q.e; exp.style.color='var(--success)'; }
+      else{ exp.innerHTML=`✗ ไม่ถูก — เฉลยข้อ ${String.fromCharCode(65+q.a)}. ${q.c[q.a]}<br>${q.e}`; exp.style.color='var(--danger)'; }
+      wrap.appendChild(exp);
+    }
+    else if(section==='word'){
+      total++;
+      const sel=parseInt(wrap.dataset.selected);
+      const q=WORD[idx];
+      if(!Number.isInteger(sel)){ exp.innerHTML='ยังไม่ได้เลือกคำตอบ'; wrap.appendChild(exp); return; }
+      if(sel===q.a){ correct++; exp.innerHTML='✓ ถูกต้อง — '+q.e; exp.style.color='var(--success)'; }
+      else{ exp.innerHTML=`✗ ไม่ถูก — เฉลยข้อ ${String.fromCharCode(65+q.a)}. ${q.c[q.a]}<br>${q.e}`; exp.style.color='var(--danger)'; }
+      wrap.appendChild(exp);
+    }
+  });
+
+  const percent=Math.round((correct/total)*100);
+  const pass=percent>=80;
+  const res=document.getElementById('resultBox'); res.style.display='block';
+  res.innerHTML=`
+    <h2>สรุปคะแนนของ <span style="font-weight:900">${player.name}</span></h2>
+    <p class="big ${pass?'pass':'fail'}">${correct} / ${total} (${percent}%) — ${pass?'ผ่าน ✅':'ไม่ผ่าน ❌'}</p>
+    <p>เกณฑ์ผ่าน: 80% • สามารถเลื่อนกลับไปดูเฉลยรายข้อได้</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">เลื่อนกลับไปแก้/ดูเฉลย</button>
+      <button class="btn-outline" onclick="location.reload()">เริ่มใหม่</button>
+    </div>
+    <p style="margin-top:16px;color:var(--muted)">&copy; Kru Pai Classroom</p>
+  `;
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
